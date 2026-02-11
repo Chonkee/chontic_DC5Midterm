@@ -13,6 +13,12 @@ return new class extends Migration
     {
         Schema::create('borrowings', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('user_id')->constrained()->cascadeOnDelete();
+            $table->foreignId('book_id')->constrained()->cascadeOnDelete();
+            $table->date('borrowed_date');
+            $table->date('due_date');
+            $table->date('returned_date')->nullable();
+            $table->enum('status', ['active', 'returned', 'overdue'])->default('active');
             $table->timestamps();
         });
     }

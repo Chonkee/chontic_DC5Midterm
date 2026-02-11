@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\BookController;
 use Illuminate\Foundation\Application;
 use Illuminate\Support\Facades\Route;
 use Inertia\Inertia;
@@ -15,7 +16,10 @@ Route::get('/', function () {
 });
 
 Route::get('/dashboard', function () {
-    return Inertia::render('Dashboard');
+    $books = \App\Models\Book::all();
+    return Inertia::render('Dashboard', [
+        'books' => $books,
+    ]);
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/aboutUs', function () {
@@ -32,6 +36,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-
+Route::middleware(['auth', 'verified'])->group(function () {
+    Route::resource('books', BookController::class);
+});
 
 require __DIR__.'/auth.php';
